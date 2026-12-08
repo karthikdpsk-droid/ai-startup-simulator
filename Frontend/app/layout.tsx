@@ -1,7 +1,5 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,16 +27,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        {children}
-
-        {/* Noupe AI Chatbot Integration */}
-        <Script
-          id="noupe-chatbot"
-          src="https://www.noupe.com/embed/01a254d0c1e8700082128d46b5e3912714e9.js"
-          strategy="afterInteractive"
-        />
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
